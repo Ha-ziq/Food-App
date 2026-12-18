@@ -19,10 +19,12 @@ See `docs/PROGRESS.md` for the phase checklist. **Update it at the end of every 
 ## Rules / conventions (must follow)
 1. **Git: never commit or push.** The user makes all commits and pushes themselves. `git init` / `git status` / `git diff` are fine.
 2. **Docs move with code.** Any change to schema, routes, JSON shape or a decision updates the matching doc in the same step.
-3. **Stop after each phase** so the user can review before continuing.
+3. **Stop after each phase** so the user can review before continuing. End every phase with a **learning explanation**: what was done, how it was done, which gems were used and why, and a short walkthrough of the key code.
 4. **API is namespaced and versioned:** routes under `/api/v1`, controllers in `app/controllers/api/v1/`, classes `Api::V1::...` (note `Api`, not `API` — Zeitwerk inflection).
 5. **Only 5 actions** per resource: index, show, create, update, destroy. No `new`/`edit` — forms live in React.
 6. **Serialization in separate files:** `app/serializers/<model>_serializer.rb` using Alba. Controllers call the serializer; never `render json: record` directly (it leaks every column).
+   API controllers inherit `Api::V1::BaseController` and use its `render_data` / `render_validation_errors`; 404/400 are handled there by `rescue_from`.
+   CORS origins come from env `FRONTEND_ORIGINS` (default `http://localhost:5173`).
 7. **JSON envelope:** success → `{ "data": ... }`; validation errors → `{ "errors": { "field": ["msg"] } }` with status 422; not found → `{ "errors": { "base": ["Food not found"] } }` with 404.
 8. Validate in **both** the DB (constraints) and the model (friendly messages).
 9. Money is `decimal(10,2)`, never float.

@@ -3,7 +3,9 @@
 Base URL (dev): `http://localhost:3000/api/v1`
 All requests and responses use `Content-Type: application/json`.
 
-> Status: **planned** — endpoints are implemented in Phase 2. Update this file if anything changes.
+> Status: **implemented** (Phase 2). Code: `backend/app/controllers/api/v1/foods_controller.rb`, JSON shape: `backend/app/serializers/food_serializer.rb`. Update this file if anything changes.
+>
+> CORS: only origins in env `FRONTEND_ORIGINS` (default `http://localhost:5173`) may call `/api/*` from a browser.
 
 ## Response format
 
@@ -21,7 +23,7 @@ All requests and responses use `Content-Type: application/json`.
 |---|---|
 | 404 Not Found | `:id` doesn't exist → `{ "errors": { "base": ["Food not found"] } }` |
 | 422 Unprocessable Content | Validation failed → field-keyed errors as above |
-| 400 Bad Request | Missing `food` key in body |
+| 400 Bad Request | Body has no food fields at all → `{ "errors": { "base": ["param is missing or the value is empty or invalid: food"] } }` |
 
 ## Food object
 | Field | Type | Notes |
@@ -36,7 +38,7 @@ All requests and responses use `Content-Type: application/json`.
 ## Endpoints
 
 ### List foods
-`GET /foods` → **200**
+`GET /foods` → **200** — sorted by `name` A→Z
 ```json
 { "data": [
   { "id": 1, "name": "Chicken Biryani", "description": "Spiced rice with chicken", "price": "12.50", "category": "Main", "available": true }
@@ -64,4 +66,6 @@ All requests and responses use `Content-Type: application/json`.
 `DELETE /foods/:id` → **204** (no body) · **404**
 
 ## Permitted params
-`food: [:name, :description, :price, :category, :available]` — anything else is ignored.
+`food: [:name, :description, :price, :category, :available]` — anything else (e.g. `id`, `created_at`) is silently ignored.
+
+**The `food` wrapper key is recommended but optional:** Rails' `wrap_parameters` automatically wraps a flat JSON body (`{ "name": ..., "price": ... }`) into `food: {...}` using the model's column names. The frontend will always send the wrapped form for clarity.

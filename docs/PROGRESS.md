@@ -20,13 +20,14 @@ Update at the end of every phase. ✅ done · 🔄 in progress · ⬜ not starte
 - [x] Test fixtures `test/fixtures/foods.yml` (biryani, lassi)
 - [x] Verified: migrate, seed (x2, no duplicates), validation messages, DB unique index, test suite boots
 
-## Phase 2 — Serializers & controller ⬜
-- [ ] Add gems: `alba`, `rack-cors`
-- [ ] `app/serializers/food_serializer.rb`
-- [ ] Routes: `namespace :api / :v1 / resources :foods, only: [5 actions]`
-- [ ] `Api::V1::FoodsController` (5 actions, strong params)
-- [ ] Shared error handling (404, 422, 400) in a base API controller
-- [ ] CORS for `http://localhost:5173`
+## Phase 2 — Serializers & controller ✅ (2026-12-18)
+- [x] Gems: `alba` 4.0, `rack-cors` 3.0 (+ `config/initializers/alba.rb`)
+- [x] `app/serializers/food_serializer.rb`
+- [x] Routes: `namespace :api / :v1 / resources :foods, only: [5 actions]`
+- [x] `Api::V1::FoodsController` (5 actions, `params.expect`)
+- [x] `Api::V1::BaseController` — 404 / 400 via `rescue_from`, 422 helper, `{ data }` helper
+- [x] CORS for `/api/*` from `FRONTEND_ORIGINS` (default `http://localhost:5173`)
+- [x] Verified with curl: all 5 actions, 404/422/400, extra params ignored, CORS allow + deny; rubocop clean
 
 ## Phase 3 — Backend tests ⬜
 - [ ] Model tests (validations)

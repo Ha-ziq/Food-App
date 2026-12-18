@@ -21,3 +21,9 @@ Short records of each choice and why. Newest at the bottom. Format: **Decision**
 17. **One error message per empty field** — `allow_nil`/`allow_blank` on numericality/inclusion so an empty field only says "can't be blank". Cleaner under form inputs.
 18. **`available` validated with `inclusion: [true, false]`** — `presence` treats `false` as blank, so it can't be used on booleans.
 19. **`image_processing` gem disabled** — Not used (no image uploads); libvips printed DLL warnings on Windows on every command.
+20. **`Api::V1::BaseController`** — All v1 controllers inherit from it. Holds `rescue_from` (404, 400) and render helpers so every response has the same envelope and resource controllers stay short.
+21. **`params.expect` (Rails 8) for strong params** — Stricter than `require(...).permit(...)`: rejects malformed shapes (e.g. `food` as a string) with 400 instead of a 500.
+22. **`price` serialized with `format("%.2f")`** — Always `"12.50"`, never `"12.5"`; done in the serializer because it's presentation, not data.
+23. **CORS origins from env `FRONTEND_ORIGINS`** — Default `http://localhost:5173`; production URL can be added without code changes. Only `/api/*` is opened.
+24. **`index` sorted by name** — Predictable order for the UI (DB order isn't guaranteed).
+25. **Rely on `wrap_parameters`, but frontend sends `{ food: {...} }`** — Explicit is clearer; flat bodies still work.

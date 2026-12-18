@@ -17,14 +17,17 @@ Two separate apps that talk only through HTTP + JSON.
 3. **Router** (`config/routes.rb`) maps it via `namespace :api → namespace :v1 → resources :foods` to `Api::V1::FoodsController#show`.
 4. **Controller** loads the record with the **model** (`Food.find`). It only deals with HTTP: params, status codes, choosing what to render.
 5. **Serializer** (`FoodSerializer`) turns the record into a hash containing *only* whitelisted fields.
-6. Controller renders `{ "data": { ... } }` with status 200.
+6. Controller renders `{ "data": { ... } }` with status 200 (via `render_data` in `BaseController`).
+   - If `Food.find` fails, `BaseController`'s `rescue_from` returns `{ "errors": { "base": ["Food not found"] } }` with 404 — the action never runs.
 7. React stores the data in state and re-renders.
 
 ## Responsibilities (one job per layer)
 | Layer | File(s) | Job |
 |---|---|---|
 | Model | `backend/app/models/food.rb` | Data + validation rules |
+| Base API controller | `backend/app/controllers/api/v1/base_controller.rb` | Shared: `render_data`, `render_validation_errors`, `rescue_from` for 404/400 |
 | Controller | `backend/app/controllers/api/v1/foods_controller.rb` | HTTP: read params, call model, pick status, render |
+| CORS | `backend/config/initializers/cors.rb` | Which browser origins may call `/api/*` |
 | Serializer | `backend/app/serializers/food_serializer.rb` | Decide the JSON shape sent to clients |
 | Routes | `backend/config/routes.rb` | Map URLs to controller actions |
 | API client | `frontend/src/api/` | All `fetch` calls in one place |
