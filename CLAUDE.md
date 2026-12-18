@@ -9,7 +9,8 @@ A simple CRUD app for managing food items (dishes).
 - `docs/`     — Project documentation (see below)
 
 ## Stack (versions on dev machine)
-Ruby 4.0.10 · Rails 8.1.4.1 · PostgreSQL 19 · Node 22 / npm 10 · Minitest · Alba (serializers) · rack-cors · Tailwind CSS v4
+Ruby 4.0.10 · Rails 8.1.4.1 · PostgreSQL 19 · Minitest · Alba (serializers) · rack-cors
+Node 22 / npm 10 · Vite 8 · React 19 · React Router 7 (`react-router` pkg) · Tailwind CSS 4 (`@tailwindcss/vite`) · oxlint
 
 Dev machine is **Windows**. DB login comes from env `PGUSER=postgres` + `%APPDATA%\postgresql\pgpass.conf` (nothing secret in `database.yml`). Databases: `food_app_development`, `food_app_test`.
 
@@ -29,6 +30,7 @@ See `docs/PROGRESS.md` for the phase checklist. **Update it at the end of every 
 8. Validate in **both** the DB (constraints) and the model (friendly messages).
 9. Money is `decimal(10,2)`, never float.
 10. **Tests:** model tests in `test/models/`, API request tests in `test/controllers/api/v1/` (`ActionDispatch::IntegrationTest`). Any new endpoint/validation/field gets tests; `bin/rails test` must be green before a phase is done.
+11. **Frontend must stay beginner-simple** (user's explicit request): only `useState`, `useEffect`, `fetch`, React Router. No custom hooks, error classes, context, or helper/utility files. Each page loads its own data. All fetch calls in `frontend/src/api/foods.js`. Tailwind classes kept simple. `window.confirm` for delete is fine. Category `<option>`s in `FoodForm.jsx` must match `Food::CATEGORIES`.
 
 ## Common commands
 ```bash
@@ -40,6 +42,8 @@ cd backend && bin/rails routes -g food    # list food routes
 
 # frontend
 cd frontend && npm run dev                # start React on :5173
+cd frontend && npm run lint               # oxlint
+cd frontend && npm run build              # production build (catches compile errors)
 ```
 (Commands become valid as each phase is completed.)
 **PowerShell:** `bin/rails` can't be run directly — use `ruby bin/rails ...` (Git Bash works with either).

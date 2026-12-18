@@ -48,6 +48,22 @@ Two separate apps that talk only through HTTP + JSON.
 | available | boolean | no | `true` | |
 | created_at / updated_at | datetime | no | auto | not exposed in JSON |
 
+## Frontend structure (`frontend/src/`) — kept beginner-simple on purpose
+```
+main.jsx                 entry: <App/> inside <BrowserRouter>
+App.jsx                  header + <Routes> (URL → page)
+index.css                @import "tailwindcss"
+api/foods.js             getFoods, getFood, createFood, updateFood, deleteFood (plain fetch)
+components/FoodForm.jsx  form used by New and Edit pages; shows Rails errors
+pages/FoodListPage.jsx   /
+pages/FoodDetailPage.jsx /foods/:id
+pages/NewFoodPage.jsx    /foods/new
+pages/EditFoodPage.jsx   /foods/:id/edit
+```
+
+**How a page loads data:** `useState` for the data + `loading`, and `useEffect(() => { getFood(id).then(...) }, [id])`.
+**How form errors work:** `createFood`/`updateFood` return the Rails JSON. If it has `errors`, the page stores them in state and passes them to `<FoodForm errors={errors}>`, which shows each one under its field. Otherwise the page navigates.
+
 ## Frontend routes → API calls
 | React route | Page | API calls |
 |---|---|---|

@@ -35,15 +35,19 @@ Update at the end of every phase. ✅ done · 🔄 in progress · ⬜ not starte
 - [x] 33 runs, 89 assertions, 0 failures; rubocop clean
 - [x] Mutation check: leaking `created_at` and permitting `:id` both make tests fail
 
-## Phase 4 — Frontend ⬜
-- [ ] Vite + React app in `frontend/`
-- [ ] Tailwind CSS v4 via `@tailwindcss/vite` plugin
-- [ ] React Router: `/`, `/foods/new`, `/foods/:id`, `/foods/:id/edit`
-- [ ] API client `src/api/foods.js`
-- [ ] List, detail, create/edit form (shows server errors per field), delete with confirm
+## Phase 4 — Frontend ✅ (2026-12-18)
+- [x] Vite 8 + React 19 app in `frontend/` (demo files removed, oxlint kept)
+- [x] Tailwind CSS 4.3 via `@tailwindcss/vite`
+- [x] React Router 7: `/`, `/foods/new`, `/foods/:id`, `/foods/:id/edit`
+- [x] All API calls in `src/api/foods.js` (plain fetch)
+- [x] List, detail, new, edit pages; shared `FoodForm` showing Rails errors per field; delete with `window.confirm`
+- [x] **Simplified to beginner style** (user request): removed `useFetch` hook, `ApiError`/client, config and extra components — 9 files, ~350 lines
+- [x] Verified: `npm run lint` clean, `npm run build` ok, all routes served, each page's API flow (with browser Origin/CORS) incl. 422 → field errors
+- [ ] **Manual click-through in a browser by the user** (Chrome extension wasn't connected for automated UI testing)
 
 ## Phase 5 — Polish ⬜
-- [ ] Loading / error / empty states
+- [ ] Refine loading / error / empty states (skeletons, toasts after save/delete)
+- [ ] Frontend tests (Vitest + Testing Library)
 - [ ] Final docs pass
 
 ## Ideas for later
