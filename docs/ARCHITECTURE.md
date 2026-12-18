@@ -30,6 +30,8 @@ Two separate apps that talk only through HTTP + JSON.
 | CORS | `backend/config/initializers/cors.rb` | Which browser origins may call `/api/*` |
 | Serializer | `backend/app/serializers/food_serializer.rb` | Decide the JSON shape sent to clients |
 | Routes | `backend/config/routes.rb` | Map URLs to controller actions |
+| Model tests | `backend/test/models/food_test.rb` | Validations + DB constraints |
+| Request tests | `backend/test/controllers/api/v1/foods_controller_test.rb` | Every endpoint, status code and JSON shape |
 | API client | `frontend/src/api/` | All `fetch` calls in one place |
 | Pages/components | `frontend/src/pages/`, `frontend/src/components/` | UI and forms |
 

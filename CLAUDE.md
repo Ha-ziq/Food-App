@@ -28,6 +28,7 @@ See `docs/PROGRESS.md` for the phase checklist. **Update it at the end of every 
 7. **JSON envelope:** success → `{ "data": ... }`; validation errors → `{ "errors": { "field": ["msg"] } }` with status 422; not found → `{ "errors": { "base": ["Food not found"] } }` with 404.
 8. Validate in **both** the DB (constraints) and the model (friendly messages).
 9. Money is `decimal(10,2)`, never float.
+10. **Tests:** model tests in `test/models/`, API request tests in `test/controllers/api/v1/` (`ActionDispatch::IntegrationTest`). Any new endpoint/validation/field gets tests; `bin/rails test` must be green before a phase is done.
 
 ## Common commands
 ```bash

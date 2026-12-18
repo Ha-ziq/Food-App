@@ -29,9 +29,11 @@ Update at the end of every phase. ✅ done · 🔄 in progress · ⬜ not starte
 - [x] CORS for `/api/*` from `FRONTEND_ORIGINS` (default `http://localhost:5173`)
 - [x] Verified with curl: all 5 actions, 404/422/400, extra params ignored, CORS allow + deny; rubocop clean
 
-## Phase 3 — Backend tests ⬜
-- [ ] Model tests (validations)
-- [ ] Request tests for every endpoint incl. error cases
+## Phase 3 — Backend tests ✅ (2026-12-18)
+- [x] Model tests — `test/models/food_test.rb` (16 tests: validations, normalization, rounding, DB constraints)
+- [x] Request tests — `test/controllers/api/v1/foods_controller_test.rb` (17 tests: all 5 actions, 404/422/400, permitted params, exact JSON keys, CORS)
+- [x] 33 runs, 89 assertions, 0 failures; rubocop clean
+- [x] Mutation check: leaking `created_at` and permitting `:id` both make tests fail
 
 ## Phase 4 — Frontend ⬜
 - [ ] Vite + React app in `frontend/`

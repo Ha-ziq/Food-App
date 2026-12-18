@@ -27,3 +27,6 @@ Short records of each choice and why. Newest at the bottom. Format: **Decision**
 23. **CORS origins from env `FRONTEND_ORIGINS`** — Default `http://localhost:5173`; production URL can be added without code changes. Only `/api/*` is opened.
 24. **`index` sorted by name** — Predictable order for the UI (DB order isn't guaranteed).
 25. **Rely on `wrap_parameters`, but frontend sends `{ food: {...} }`** — Explicit is clearer; flat bodies still work.
+26. **API tests are integration tests (`ActionDispatch::IntegrationTest`) in `test/controllers/api/v1/`** — They go through the real router, middleware (CORS) and serializer, so they test the API exactly as React sees it. Folder mirrors the controller's namespace.
+27. **Tests assert exact JSON keys** — Guards the serializer whitelist: if a column leaks (e.g. `created_at`), a test fails.
+28. **Rule: every new endpoint or validation gets a test in the same phase.** Run `bin/rails test` before declaring a phase done.
