@@ -1,0 +1,28 @@
+# Rails .gitignore (recreated because the app was generated with --skip-git)
+
+# Bundler config
+/.bundle
+
+# Environment files
+/.env*
+!/.env.example
+
+# Logs and temp files
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Active Storage uploads (local disk service)
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# SECRET: never commit the master key
+/config/master.key
+/config/credentials/*.key

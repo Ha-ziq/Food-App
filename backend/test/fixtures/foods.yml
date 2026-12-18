@@ -1,0 +1,14 @@
+# Test data loaded before each test. Phase 3 tests build on these.
+
+biryani:
+  name: Chicken Biryani
+  description: Spiced rice with chicken
+  price: 12.50
+  category: Main
+  available: true
+
+lassi:
+  name: Mango Lassi
+  price: 3.50
+  category: Drink
+  available: false
