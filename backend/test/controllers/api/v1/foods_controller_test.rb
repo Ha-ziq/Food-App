@@ -39,7 +39,7 @@ class Api::V1::FoodsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :ok
     assert_equal(
-      { "id" => @biryani.id, "name" => "Chicken Biryani", "description" => "hello",
+      { "id" => @biryani.id, "name" => "Chicken Biryani", "description" => @biryani.description,
         "price" => "12.50", "category" => "Main", "available" => true },
       json["data"]
     )
