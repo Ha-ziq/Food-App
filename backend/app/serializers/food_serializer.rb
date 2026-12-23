@@ -6,7 +6,7 @@
 class FoodSerializer
   include Alba::Resource
 
-  attributes :id, :name, description
+  attributes :id, :name, :description
 
   attributes :category, :available
 
