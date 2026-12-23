@@ -30,7 +30,7 @@ All requests and responses use `Content-Type: application/json`.
 |---|---|---|
 | id | integer | |
 | name | string | required, unique |
-| description | string | always `"hello"` in responses (the saved value is not returned) |
+| description | string \| null | |
 | price | string | decimal as string, e.g. `"12.50"` (keeps precision) |
 | category | string | `Starter` \| `Main` \| `Dessert` \| `Drink` |
 | available | boolean | default `true` |
@@ -41,7 +41,7 @@ All requests and responses use `Content-Type: application/json`.
 `GET /foods` → **200** — sorted by `name` A→Z
 ```json
 { "data": [
-  { "id": 1, "name": "Chicken Biryani", "description": "hello", "price": "12.50", "category": "Main", "available": true }
+  { "id": 1, "name": "Chicken Biryani", "description": "Spiced rice with chicken", "price": "12.50", "category": "Main", "available": true }
 ] }
 ```
 
