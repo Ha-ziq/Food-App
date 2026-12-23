@@ -45,6 +45,13 @@ Update at the end of every phase. ✅ done · 🔄 in progress · ⬜ not starte
 - [x] Verified: `npm run lint` clean, `npm run build` ok, all routes served, each page's API flow (with browser Origin/CORS) incl. 422 → field errors
 - [ ] **Manual click-through in a browser by the user** (Chrome extension wasn't connected for automated UI testing)
 
+## Phase 4b — Redux Toolkit ✅ (2026-12-22)
+- [x] Installed `@reduxjs/toolkit` 2.16 + `react-redux` 9.3
+- [x] Steps 1–6 written by the user (guided): `store.js`, `foodsSlice.js` with `fetchFoods`, `<Provider>` in `main.jsx`, list page on `useSelector`/`useDispatch`
+- [x] Steps 7–10 written by Claude (user asked): `removeFood`, `fetchFood`, `addFood`, `editFood` thunks; detail, new and edit pages converted; `errors.base` shown in `FoodForm`
+- [x] Verified: `npm run lint` clean, `npm run build` ok; every thunk run against the live API in Node (list, 422 errors, create, update, fetch-one into empty store, not found, delete) + simulated server-down
+- [ ] **Manual click-through in a browser by the user** (watch actions in Redux DevTools)
+
 ## Phase 5 — Polish ⬜
 - [ ] Refine loading / error / empty states (skeletons, toasts after save/delete)
 - [ ] Frontend tests (Vitest + Testing Library)

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FieldError from './FieldError'
 
 // The same form is used for "New food" and "Edit food".
 //   food       - starting values for the fields
@@ -20,6 +21,9 @@ export default function FoodForm({ food, errors, onSave, buttonText }) {
 
   return (
     <form onSubmit={handleSubmit} className="bg-white border rounded p-6 space-y-4">
+      {/* Errors not about one field, e.g. "Could not reach the server" */}
+      <FieldError label="" messages={errors.base} />
+
       <div>
         <label className="block font-medium">Name</label>
         <input
@@ -27,7 +31,7 @@ export default function FoodForm({ food, errors, onSave, buttonText }) {
           onChange={(e) => setName(e.target.value)}
           className="border rounded w-full p-2"
         />
-        {errors.name && <p className="text-red-600 text-sm">Name {errors.name.join(', ')}</p>}
+        <FieldError label="Name" messages={errors.name} />
       </div>
 
       <div>
@@ -48,7 +52,7 @@ export default function FoodForm({ food, errors, onSave, buttonText }) {
           onChange={(e) => setPrice(e.target.value)}
           className="border rounded w-full p-2"
         />
-        {errors.price && <p className="text-red-600 text-sm">Price {errors.price.join(', ')}</p>}
+        <FieldError label="Price" messages={errors.price} />
       </div>
 
       <div>
@@ -64,7 +68,7 @@ export default function FoodForm({ food, errors, onSave, buttonText }) {
           <option value="Dessert">Dessert</option>
           <option value="Drink">Drink</option>
         </select>
-        {errors.category && <p className="text-red-600 text-sm">Category {errors.category.join(', ')}</p>}
+        <FieldError label="Category" messages={errors.category} />
       </div>
 
       <label className="flex items-center gap-2">

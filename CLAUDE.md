@@ -30,7 +30,9 @@ See `docs/PROGRESS.md` for the phase checklist. **Update it at the end of every 
 8. Validate in **both** the DB (constraints) and the model (friendly messages).
 9. Money is `decimal(10,2)`, never float.
 10. **Tests:** model tests in `test/models/`, API request tests in `test/controllers/api/v1/` (`ActionDispatch::IntegrationTest`). Any new endpoint/validation/field gets tests; `bin/rails test` must be green before a phase is done.
-11. **Frontend must stay beginner-simple** (user's explicit request): only `useState`, `useEffect`, `fetch`, React Router. No custom hooks, error classes, context, or helper/utility files. Each page loads its own data. All fetch calls in `frontend/src/api/foods.js`. Tailwind classes kept simple. `window.confirm` for delete is fine. Category `<option>`s in `FoodForm.jsx` must match `Food::CATEGORIES`.
+11. **Frontend must stay beginner-simple** (user's explicit request): only `useState`, `useEffect`, `fetch`, React Router — plus **Redux Toolkit** (`createSlice` + `createAsyncThunk`, no RTK Query) — all 4 pages use the `foods` slice (`src/foodsSlice.js`, store in `src/store.js`). Only shared data goes in the store; form values/errors and per-page `loading` stay in `useState`.
+   **Redux work is user-implemented:** Claude guides one step at a time (what to do, how, why, what problem it solves) and waits for the user to finish each step. Don't write the Redux code for them unless asked; reviewing their code is fine.
+   Otherwise: no custom hooks, error classes, context, or helper/utility files. All fetch calls in `frontend/src/api/foods.js`, and only the slice's thunks call them (pages never import `api/foods.js`). Tailwind classes kept simple. `window.confirm` for delete is fine. Category `<option>`s in `FoodForm.jsx` must match `Food::CATEGORIES`.
 
 ## Common commands
 ```bash
