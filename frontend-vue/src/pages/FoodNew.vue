@@ -1,25 +1,37 @@
 <script setup>
 import FoodForm from '../components/FoodForm.vue'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { createFood } from '../api/foods.js'
+
+const errors = ref({})
+const router = useRouter()
 
 const food = {
-
-    name: '',
-    description: '',
-    price: 0,
-    category: '',
-    available: true
+  name: '',
+  description: '',
+  price: '',
+  category: '',
+  available: true,
 }
 
-function handleSave(newFood) {
-    console.log('Saving food:', newFood)
-    // Here you would typically send the new food data to your backend API
+async function handleSave(newFood) {
+  try {
+    const createdFood = await createFood(newFood)
+    if (createdFood.data) {
+      router.push(`/foods/${createdFood.data.id}`)
+    } else if (createdFood.errors) {
+      errors.value = createdFood.errors
+    }
+  } catch {
+    errors.value = { base: ['Could not reach the server'] }
+  }
 }
-
 </script>
 
 <template>
-    <div>
-        <h1>Add New Food</h1>
-        <FoodForm :food="food" @save="handleSave" />
-    </div>
+  <div>
+    <h1>Add New Food</h1>
+    <FoodForm :food="food" :errors="errors" @save="handleSave" />
+  </div>
 </template>
