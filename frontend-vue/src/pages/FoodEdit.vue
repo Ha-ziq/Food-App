@@ -9,7 +9,7 @@ const route = useRoute()
 const router = useRouter()
 const food = ref(null)
 const loading = ref(true)
-const errors = ref('')
+const errors = ref({})
 const error = ref('')
 const id = route.params.id
 

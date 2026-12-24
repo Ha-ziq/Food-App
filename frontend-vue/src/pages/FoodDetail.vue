@@ -50,6 +50,7 @@ async function handleDelete() {
       <p v-if="food.available">Available</p>
       <p v-else>Not Available</p>
       <button @click="handleDelete">Delete</button>
+    <RouterLink :to="`/foods/${food.id}/edit`">Edit</RouterLink>
     </div>
   </div>
 </template>
