@@ -30,8 +30,12 @@ async function handleSave(newFood) {
 </script>
 
 <template>
-  <div>
-    <h1>Add New Food</h1>
+  <div class="mx-auto max-w-2xl">
+    <RouterLink to="/" class="text-sm font-medium text-stone-500 hover:text-stone-800">
+      ← Back to menu
+    </RouterLink>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-stone-900">Add food</h1>
+    <p class="mt-1 mb-6 text-sm text-stone-500">Add a new dish to the menu.</p>
     <FoodForm :food="food" :errors="errors" @save="handleSave" />
   </div>
 </template>

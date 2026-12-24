@@ -40,13 +40,31 @@ async function handleSave(values) {
 </script>
 
 <template>
-  <div>
-    <h1>Edit Food</h1>
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="error">Error: {{ error }}</p>
-    <p v-else-if="!food">Food not found</p>
-    <div v-else>
-      <FoodForm :food="food" :errors="errors" @save="handleSave" />
+  <div class="mx-auto max-w-2xl">
+    <RouterLink
+      :to="`/foods/${id}`"
+      class="text-sm font-medium text-stone-500 hover:text-stone-800"
+    >
+      ← Back
+    </RouterLink>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-stone-900">
+      Edit {{ food ? food.name : 'food' }}
+    </h1>
+    <p class="mt-1 mb-6 text-sm text-stone-500">Change the details and save.</p>
+
+    <div v-if="loading" class="h-96 animate-pulse rounded-2xl bg-stone-200/70"></div>
+    <p
+      v-else-if="error"
+      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+    >
+      Could not load this food: {{ error }}
+    </p>
+    <div
+      v-else-if="!food"
+      class="rounded-2xl border-2 border-dashed border-stone-300 p-12 text-center text-stone-600"
+    >
+      Food not found.
     </div>
+    <FoodForm v-else :food="food" :errors="errors" @save="handleSave" />
   </div>
 </template>
