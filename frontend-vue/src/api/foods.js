@@ -39,5 +39,8 @@ export async function updateFood(id, food) {
 
 // DELETE a food
 export async function deleteFood(id) {
-  await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
+  const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
+  if (!response.ok) {
+    throw new Error(`Failed to delete food with id ${id} (HTTP status ${response.status})`)
+  }
 }
