@@ -32,6 +32,7 @@ async function handleDelete(id) {
 
 <template>
   <h1>Food List</h1>
+  <RouterLink to="/foods/new">Add New Food</RouterLink>
   <p v-if="deleteError">Error deleting food: {{ deleteError }}</p>
   <p v-if="loading">Loading...</p>
   <p v-else-if="error">Error: {{ error }}</p>
