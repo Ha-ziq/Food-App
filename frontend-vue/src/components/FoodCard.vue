@@ -5,6 +5,8 @@ const props = defineProps({
     required: true
   }
 })
+
+const emit = defineEmits(['delete-food'])
 </script>
 
 <template>
@@ -15,6 +17,7 @@ const props = defineProps({
         <p>Category: {{ props.food.category }}</p>
         <p v-if="props.food.available">Available</p>
         <p v-else>Not Available</p>
+        <button @click="emit('delete-food', props.food.id)">Delete</button>
     </div>
 
 
