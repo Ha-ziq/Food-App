@@ -38,8 +38,8 @@ async function handleDelete() {
   <div>
     <h1>Food Detail</h1>
     <RouterLink to="/">Back to Food List</RouterLink>
-    <p v-if="loading">Loading...</p>
     <p v-if="deleteError">Error deleting food: {{ deleteError }}</p>
+    <p v-if="loading">Loading...</p>
     <p v-else-if="error">Error: {{ error }}</p>
     <p v-else-if="!food">Food not found</p>
     <div v-else>
