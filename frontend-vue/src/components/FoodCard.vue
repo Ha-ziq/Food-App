@@ -11,7 +11,9 @@ const emit = defineEmits(['delete-food'])
 
 <template>
     <div class="food-card">
-        <h2>{{ food.name }}</h2>
+        <RouterLink :to="`/foods/${food.id}`">
+            <h2>{{ food.name }}</h2>
+        </RouterLink>    
         <p>{{ food.description }}</p>
         <p>${{ food.price }}</p>
         <p>Category: {{ food.category }}</p>

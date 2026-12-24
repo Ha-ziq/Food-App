@@ -25,7 +25,8 @@ onMounted(async () => {
 
 <template>
   <div>
-    <h1>Food Detail</h1>
+      <h1>Food Detail</h1>
+      <RouterLink to="/">Back to Food List</RouterLink>
     <p v-if="loading">Loading...</p>
     <p v-else-if="error">Error: {{ error }}</p>
     <p v-else-if="!food">Food not found</p>
