@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps({
+defineProps({
   food: {
     type: Object,
     required: true
@@ -11,13 +11,13 @@ const emit = defineEmits(['delete-food'])
 
 <template>
     <div class="food-card">
-        <h2>{{ props.food.name }}</h2>
-        <p>{{ props.food.description }}</p>
-        <p>${{ props.food.price }}</p>
-        <p>Category: {{ props.food.category }}</p>
-        <p v-if="props.food.available">Available</p>
+        <h2>{{ food.name }}</h2>
+        <p>{{ food.description }}</p>
+        <p>${{ food.price }}</p>
+        <p>Category: {{ food.category }}</p>
+        <p v-if="food.available">Available</p>
         <p v-else>Not Available</p>
-        <button @click="emit('delete-food', props.food.id)">Delete</button>
+        <button @click="emit('delete-food', food.id)">Delete</button>
     </div>
 
 
