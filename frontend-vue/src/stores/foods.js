@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import { getFoods, deleteFood, getFood, updateFood } from '../api/foods.js'
+import { getFoods, deleteFood, getFood, updateFood, createFood } from '../api/foods.js'
 
 export const useFoodsStore = defineStore('foods', () => {
   const foods = ref([])
@@ -40,5 +40,13 @@ export const useFoodsStore = defineStore('foods', () => {
     return result
   }
 
-  return { foods, loading, error, fetchFoods, fetchFood, editFood, removeFood }
+  async function addFood(values) {
+    const result = await createFood(values)
+    if (result.data) {
+      foods.value.push(result.data)
+    }
+    return result
+  }
+
+  return { foods, loading, error, fetchFoods, fetchFood, editFood, removeFood, addFood }
 })

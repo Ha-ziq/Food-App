@@ -2,10 +2,11 @@
 import FoodForm from '../components/FoodForm.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { createFood } from '../api/foods.js'
+import { useFoodsStore } from '../stores/foods.js'
 
 const errors = ref({})
 const router = useRouter()
+const store = useFoodsStore()
 
 const food = {
   name: '',
@@ -17,7 +18,7 @@ const food = {
 
 async function handleSave(newFood) {
   try {
-    const createdFood = await createFood(newFood)
+    const createdFood = await store.addFood(newFood)
     if (createdFood.data) {
       router.push(`/foods/${createdFood.data.id}`)
     } else if (createdFood.errors) {

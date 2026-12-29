@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import FoodNew from '../FoodNew.vue'
 import { createFood } from '../../api/foods.js'
+import { createPinia } from 'pinia'
 
 vi.mock('../../api/foods.js')
 
@@ -13,7 +14,10 @@ vi.mock('vue-router', () => ({
 // Opens the page, types a name and saves
 async function fillAndSave() {
   const wrapper = mount(FoodNew, {
-    global: { stubs: { RouterLink: RouterLinkStub } },
+    global: {
+      plugins: [createPinia()],
+      stubs: { RouterLink: RouterLinkStub },
+    },
   })
   await wrapper.find('#name').setValue('Kheer')
   await wrapper.find('form').trigger('submit')
