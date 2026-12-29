@@ -1,10 +1,10 @@
 <script setup>
-
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getFood, updateFood } from '../api/foods.js'
+import { useFoodsStore } from '../stores/foods.js'
 import FoodForm from '@/components/FoodForm.vue'
 
+const store = useFoodsStore()
 const route = useRoute()
 const router = useRouter()
 const food = ref(null)
@@ -15,7 +15,7 @@ const id = route.params.id
 
 onMounted(async () => {
   try {
-    const data = await getFood(id)
+    const data = await store.fetchFood(id)
     food.value = data
   } catch (err) {
     error.value = err.message
@@ -25,18 +25,17 @@ onMounted(async () => {
 })
 
 async function handleSave(values) {
-   try {
-    const createdFood = await updateFood(id, values)
-    if (createdFood.data) {
-      router.push(`/foods/${createdFood.data.id}`)
-    } else if (createdFood.errors) {
-      errors.value = createdFood.errors
+  try {
+    const result = await store.editFood(id, values)
+    if (result.data) {
+      router.push(`/foods/${result.data.id}`)
+    } else if (result.errors) {
+      errors.value = result.errors
     }
   } catch {
     errors.value = { base: ['Could not reach the server'] }
   }
 }
-
 </script>
 
 <template>

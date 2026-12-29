@@ -50,7 +50,7 @@ async function handleDelete(id) {
   if (!window.confirm('Are you sure you want to delete this food?')) return
   deleteError.value = ''
   try{
-    await store.removeFoods(id)
+    await store.removeFood(id)
     // Deleted the only dish on the last page: go back one page
     if (page.value > 1 && page.value > totalPages.value) page.value--
   } catch (err) {

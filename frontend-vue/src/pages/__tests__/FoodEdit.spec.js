@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import FoodEdit from '../FoodEdit.vue'
 import { getFood, updateFood } from '../../api/foods.js'
+import { createPinia } from 'pinia'
 
 vi.mock('../../api/foods.js')
 
@@ -22,7 +23,10 @@ const food = {
 
 async function mountPage() {
   const wrapper = mount(FoodEdit, {
-    global: { stubs: { RouterLink: RouterLinkStub } },
+    global: {
+      plugins: [createPinia()],
+      stubs: { RouterLink: RouterLinkStub },
+    },
   })
   await flushPromises()
   return wrapper
