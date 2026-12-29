@@ -1,11 +1,11 @@
 <script setup>
+import { storeToRefs } from 'pinia'
 import { ref, computed, watch, onMounted } from 'vue'
-import { getFoods, deleteFood } from '../api/foods.js'
+import {useFoodsStore} from '../stores/foods.js'
 import FoodCard from '../components/FoodCard.vue'
 
-const foods = ref([])
-const loading = ref(true)
-const error = ref('')
+const store = useFoodsStore()
+const { foods, loading, error } = storeToRefs(store)
 const deleteError = ref('')
 const search = ref('')
 const categoryFilter = ref('')
@@ -13,14 +13,8 @@ const sortBy = ref('name')
 const page = ref(1)
 const perPage = 6
 
-onMounted(async () => {
-  try {
-    foods.value = await getFoods()
-  } catch (err) {
-    error.value = err.message
-  } finally {
-    loading.value = false
-  }
+onMounted(() => {
+  store.fetchFoods()
 })
 
 const shownFoods = computed(() => {
@@ -55,9 +49,8 @@ watch([search, categoryFilter, sortBy], () => {
 async function handleDelete(id) {
   if (!window.confirm('Are you sure you want to delete this food?')) return
   deleteError.value = ''
-  try {
-    await deleteFood(id)
-    foods.value = foods.value.filter((food) => food.id !== id)
+  try{
+    await store.removeFoods(id)
     // Deleted the only dish on the last page: go back one page
     if (page.value > 1 && page.value > totalPages.value) page.value--
   } catch (err) {

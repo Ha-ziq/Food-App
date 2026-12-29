@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import FoodList from '../FoodList.vue'
 import { getFoods, deleteFood } from '../../api/foods.js'
+import { createPinia } from 'pinia'
 
 // Every function in api/foods.js becomes a fake one, so Rails is not needed
 vi.mock('../../api/foods.js')
@@ -23,7 +24,10 @@ const foods = [
 
 async function mountList() {
   const wrapper = mount(FoodList, {
-    global: { stubs: { RouterLink: RouterLinkStub } },
+    global: {
+      plugins: [createPinia()],
+      stubs: { RouterLink: RouterLinkStub },
+    },
   })
   await flushPromises() // wait until getFoods has finished
   return wrapper

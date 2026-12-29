@@ -1,9 +1,11 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getFood, deleteFood } from '../api/foods.js'
+import { getFood } from '../api/foods.js'
 import CategoryBadge from '../components/CategoryBadge.vue'
+import { useFoodsStore } from '../stores/foods.js'
 
+const store = useFoodsStore()
 const route = useRoute()
 const router = useRouter()
 const food = ref(null)
@@ -27,7 +29,7 @@ async function handleDelete() {
   if (!window.confirm('Are you sure you want to delete this food?')) return
   deleteError.value = ''
   try {
-    await deleteFood(id)
+    await store.removeFoods(id)
     router.push('/')
   } catch (err) {
     deleteError.value = err.message
